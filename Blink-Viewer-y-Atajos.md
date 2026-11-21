@@ -38,5 +38,3 @@ AstroLoom incorpora un visor de inspección secuencial (*Blink Viewer*) diseñad
 
 > [!TIP]
 > **Consejo de Oro para Revelado:** No intentes estirar la imagen al máximo en un solo paso. Realiza primero un estirado moderado con GHS (Sección 3), mitiga la luz del horizonte (Sección 2), desacopla las estrellas con StarNet++ (Sección 5), y luego dale el volumen final al polvo galáctico mediante el Glow Orton y la Claridad.
-
-¡Disfruta capturando y revelando el cosmos con **AstroLoom**! 🌌🔭
