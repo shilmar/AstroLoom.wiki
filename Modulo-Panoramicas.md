@@ -14,10 +14,11 @@ Permite ensamblar mosaicos gigantes del cielo nocturno (por ejemplo, el arco com
   * *Esférica:* Recomendada para grandes campos con distorsión angular acentuada y arcos de horizonte amplio.
   * *Cilíndrica:* Recomendada para panorámicas lineales con horizonte plano.
   * *Corrección de Ondulación (Wave Correction):* Nivela automáticamente la línea del horizonte.
-  * *Curvatura de Arco (Arch Curvature):* Permite ajustar la convexidad o concavidad vertical del arco galáctico para una composición armoniosa.
+  * *Curvatura de Arco Zero-Mesh (Arch Curvature, Novedad v0.17.2):* Algoritmo analítico nativo en Rust Rayon que deforma armónicamente el arco galáctico o el horizonte de manera continua y sin mallas poligonales, evitando artefactos angulares.
 * **Fotometría y Fusión:**
-  * *Compensación Automática de Viñeteo:* Muestrea el cielo de fondo de la serie para modelar y compensar la caída perimétrica de luz en bordes, eliminando bandas oscuras en las uniones.
-  * *Fusión Multibanda Laplaciana:* Descompone las teselas en múltiples bandas de frecuencia espacial (por defecto 5 niveles) para una transición suave y continua de iluminación sin saltos visibles.
+  * *Compensación de Viñeteo y Ganancia In-Place en Rust (Novedad v0.17.2):* Modela la atenuación perimétrica radial (polinomio de orden 4/6) y aplica la corrección *in-place* sobre búferes compartidos, acelerando la homogeneización fotométrica de teselas.
+  * *Fusión Multibanda Robusta con Headroom (Novedad v0.17.2):* Descomposición Laplaciana multinivel con reserva de 8192 niveles contra desbordamiento aritmético de 16 bits en `MultiBandBlender`, garantizando transiciones continuas sin artefactos en núcleos brillantes.
+  * *Previsualización Rápida Borrador (Fast Draft Preview al 25%, Novedad v0.17.2):* Generación interactiva a cuarto de escala para inspeccionar el mosaico completo, validar costuras y calibrar la curvatura en pocos segundos antes de iniciar el cosido final de gigapíxeles.
   * *Recorte Automático Acelerado en Rust:* Encuentra y extrae el rectángulo máximo inscrito completamente cubierto de datos mediante un algoritmo nativo de programación dinámica sobre histogramas $O(H \times W)$ en menos de 2 ms, garantizando un recorte limpio y sin marcos negros en panorámicas gigapíxel.
 * **Gestión de Sesiones (`.astropano`):**
   * Guarda y restaura todas las teselas cargadas, casillas de inclusión, disposición de cuadrícula y parámetros de procesado para retomar proyectos en cualquier momento.
