@@ -1,8 +1,13 @@
 # Arquitectura y Motor Nativo en Rust (`astroloom_rs`)
 
-### ⚡ Motor de Cómputo Nativo en Rust (`astroloom_rs` en v0.17.2)
-A partir de las versiones **v0.14.0** a **v0.17.2**, AstroLoom incorpora un motor de cálculo numérico y renderizado de ultra-alta velocidad programado en Rust (`astroloom_rs` vía `PyO3`, `rust-numpy`, `rayon`, `nalgebra` y compresión paralela), totalmente integrado entre bastidores con la interfaz gráfica:
+### ⚡ Motor de Cómputo Nativo en Rust (`astroloom_rs` en v0.18.0)
+A partir de las versiones **v0.14.0** a **v0.18.0**, AstroLoom incorpora un motor de cálculo numérico y renderizado de ultra-alta velocidad programado en Rust (`astroloom_rs` vía `PyO3`, `rust-numpy`, `rayon`, `nalgebra` y compresión paralela), totalmente integrado entre bastidores con la interfaz gráfica:
 * **Fluidez Total a 60-160+ FPS:** El renderizado del lienzo (`MaskCanvas`) vuelca directamente a búferes de memoria continua `BGRA8888` compatibles de forma nativa con `QImage(Format_RGB32)`. Las alertas de clipping (`J`) y el comparador Antes/Después con cortina (`Y`) se procesan en microsegundos sin crear copias intermedias en NumPy ni capas secundarias de `QPixmap`.
+* **Arrastrar y Soltar Global y Clasificación Inteligente (v0.18.0):** Soporte de *Drag & Drop* universal sobre la ventana principal: los proyectos `.devloom` se abren directamente en el Revelador y las imágenes se enrutan a la pestaña activa. El algoritmo `classify_astro_files` cataloga automáticamente lotes de archivos en tomas de *Darks*, *Flats*, *Bias*, *Suelo* y *Lights*.
+* **Resiliencia ante Agotamiento de Memoria (OOM) en IA (v0.18.0):** Interceptación guiada de fallos de memoria RAM o GPU DirectML (`MemoryError` / `bad_alloc`) en StarNet++ v2 y NAFNet Denoise (cielo y suelo), liberando memoria de inmediato con `gc.collect()` y mostrando al usuario recomendaciones directas de optimización (aumento de Stride, recorte previo o caché en disco).
+* **Diagnóstico de Modelos Neuronales en Ajustes (v0.18.0):** Panel de supervisión en tiempo real del estado de los pesos ONNX de StarNet v2, NAFNet y SkySeg Horizon, reportando tamaño en disco, GPU DirectML y verificación manual en un clic.
+* **Cierre Seguro y Purga Automática de Temporales (v0.18.0):** Comprobación interactiva de cambios pendientes en proyectos del Revelador al cerrar la suite, junto con la eliminación automática garantizada de archivos y carpetas temporales huérfanas en `%TEMP%` (`starnet_run_*`, `astroloom_pano_burst_*`).
+* **Exportación Web y Redes Sociales Integrada (v0.18.0):** Motor de re-escalado de alta fidelidad con espacio de color sRGB estandarizado, re-enfoque adaptativo USM, firmas/marcas de agua en 9 cuadrantes y plantillas dedicadas para Instagram, Twitter/X, Stories y AstroBin.
 * **Viñeteo, Ganancia In-Place y Curvatura de Arco Zero-Mesh en Rust (v0.17.2):** Corrección analítica continua de caída perimétrica de luz y deformación geométrica vertical del arco panorámico en Rust multihilo con Rayon, evaluada *in-place* en memoria contigua sin copias intermedias.
 * **Fusión Robusta y Previsualización Rápida Borrador en Panorámicas (v0.17.2):** Generación ultrarrápida del mosaico previo a escala 25% (*Draft*) para validación ágil de teselas antes del cosido final, y margen de seguridad de 8192 niveles en `MultiBandBlender` contra desbordamiento en zonas hiperluminosas.
 * **Filtros Coronales NAFE y WOW Nativos en Rust (v0.17.1):** Evaluación de ecualización difusa adaptativa NAFE con convolución FFT 2D en memoria nativa (`realfft`) y paralelización Rayon multinivel, junto al blanqueamiento de ondículas WOW con suavizado recursivo IIR acelerado al 100% en CPU.
@@ -26,9 +31,9 @@ A partir de las versiones **v0.14.0** a **v0.17.2**, AstroLoom incorpora un moto
 * **Tiling ONNX y Filtro Guiado O(1):** Pre y post-procesado acelerado para StarNet++ v2 y NAFNet con ventanas 2D de Hann continuas, y refinado de bordes de horizonte con imágenes integrales (SAT) en ~21 ms.
 * **Resiliencia Automática (*Drop-in Fallback*):** Si en algún entorno el módulo binario no estuviera presente, AstroLoom conmuta de forma transparente y automática a su motor de reserva en Python/NumPy sin que el usuario experimente errores.
 
-### 🖥️ Cabecera de Telemetría Superior y Espacio Útil (v0.16.0 / v0.17.2)
+### 🖥️ Cabecera de Telemetría Superior y Espacio Útil (v0.16.0 / v0.18.0)
 Para maximizar el área de trabajo vertical dedicada al lienzo de revelado y apilado, se ha suprimido la barra de estado inferior (*status bar*), reubicando toda la información de diagnóstico y monitorización en la esquina superior derecha de la barra de pestañas:
-* **Insignia del Motor:** Identifica en todo momento la versión activa de la suite (`● AstroLoom Engine v0.17.2`).
+* **Insignia del Motor:** Identifica en todo momento la versión activa de la suite (`● AstroLoom Engine v0.18.0`).
 * **Píldora de Alerta Fallback GPU $\rightarrow$ CPU:** Si tu tarjeta gráfica se satura de memoria (VRAM) durante la ejecución de StarNet++ o AI Denoise, se enciende una píldora ámbar (`⚠️ Fallback CPU (VRAM)`) indicando que el proceso continuó en CPU de forma segura. Puedes pinchar en ella para ocultarla.
 * **Monitor de RAM en Tiempo Real:** Muestra el porcentaje y los gigabytes de memoria en uso del sistema operativo (`RAM: XX% (used / total GB)`), actualizado mediante telemetría cada 2.5 segundos.
 * **Botón de Registro de Actividad:** Abre una ventana flotante con el histórico cronológico de operaciones, advertencias, tiempos de ejecución y telemetría de depuración.
