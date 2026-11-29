@@ -230,8 +230,9 @@ El compositor multicapa de AstroLoom funciona de manera análoga a Adobe Photosh
   - **Fluidez y Modo Borrador (Draft Mipmaps):**
     - Durante la manipulación y arrastre en el lienzo, AstroLoom conmuta de forma automática a pirámides de mipmaps de alta velocidad (≤1000 px) y activa una caché incremental de subcomposición $O(1)$, garantizando una tasa de refresco constante de 60 a 144 FPS sin congelamientos de la interfaz.
 
-* **Gestor Avanzado de Presets con Modulación de Intensidad (v0.15.0 / Galería de Tarjetas en v0.16.0):**
-  - Abre el diálogo interactivo de presets de revelado (`DeveloperPreset v1.1`) desde el botón de la barra superior.
+* **Gestor Avanzado de Presets con Modulación de Intensidad y Capas Preparadas (v0.15.0 / v0.19.4):**
+  - Abre el diálogo interactivo de presets de revelado (`DeveloperPreset v1.2`) desde el botón de la barra superior.
+  - **Presets Adaptativos y Capas Preparadas (v0.19.4):** Al guardar un preset puedes elegir qué bloques incluir (*Tono y Suelo*, *Color*, *Estrellas y Detalles*), activar **Auto-MTF si es lineal** y adjuntar capas de máscara preparadas sin sobrescribir las máscaras locales del usuario.
   - **Galería Visual de Tarjetas (*Cards*, v0.16.0):** Visualización interactiva y limpia mediante tarjetas gráficas estilizadas con previsualización para una selección intuitiva.
   - **Guardado Seguro sin Máscaras (v0.16.0):** Los presets guardados omiten automáticamente las máscaras locales de pincel o vectoriales de usuario para no alterar ni sobreescribir las máscaras propias de la fotografía receptora.
   - **Deslizador de Intensidad (0% a 150%):** Permite modular la fuerza del preset de forma continua mediante interpolación lineal segura (*lerp*):

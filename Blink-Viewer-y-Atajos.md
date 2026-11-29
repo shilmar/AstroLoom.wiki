@@ -24,11 +24,11 @@ AstroLoom incorpora un visor de inspección secuencial (*Blink Viewer*) diseñad
 | `Espacio` | Conmutar inclusión / descarte del fotograma activo en el visor Blink Viewer. |
 | `←` / `→` | Fotograma anterior / siguiente en el visor Blink Viewer. |
 | `J` | Alternar advertencia de recorte (Clipping: sombras azules, luces rojas). |
-| `Y` | Activar / Desactivar el comparador Antes / Después (Split-View). |
+| `Y` / `\` | Activar / Desactivar el comparador Antes / Después (Split-View). |
 | `Shift + Y` | Conmutar orientación del comparador Antes / Después (Vertical ↔ Horizontal). |
 | `W` | Activar pipeta interactiva de Balance de Blancos en el lienzo. |
 | `Z` | Activar / Desactivar lupa de inspección flotante con zoom dinámico. |
-| `C` | Conmutar Zoom 1:1 nativo (100% de píxeles reales) / Ajustar a pantalla (Fit). |
+| `C` / `Ctrl + 1` / `Ctrl + 0` | Conmutar Zoom 1:1 nativo / Activar Zoom 1:1 / Ajustar a pantalla (Fit). |
 | `M` | Conmutar modo de máscara y trazado de suelo. |
 | `Espacio + Arrastre` | Moverse por la imagen (*pan*) en cualquier nivel de zoom. |
 | `Rueda del Ratón` | Zoom continuo interactivo centrado en el cursor. |
