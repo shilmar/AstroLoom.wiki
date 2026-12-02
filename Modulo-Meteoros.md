@@ -68,8 +68,9 @@ La tabla de culling es la herramienta central de supervisión del fotógrafo:
 
 #### Paso 6: Fusión Fotométrica y Generación del Compuesto
 1. Cuando estés satisfecho con las trazas marcadas en la tabla, pulsa **"✨ Fusión 1:1 de Meteoros"**.
-2. AstroLoom reproyectará con precisión subpíxel cada meteoro seleccionado a resolución nativa sobre la toma de referencia.
-3. El resultado se mostrará en pantalla con máxima fidelidad de color, cielo libre de halos y estrellas perfectamente definidas.
+2. **Alineación Astrométrica en 3 Niveles (v0.20.0):** AstroLoom calcula automáticamente la transformación de cada fotograma hacia la toma de referencia mediante *Plate Solving* offline con interpolación temporal EXIF en rotación SO(3), respaldo por asterismos/ORB enmascarando el suelo y encadenamiento adyacente para sesiones largas, recalculando el radiante si cambias la toma de referencia.
+3. AstroLoom reproyectará con precisión subpíxel cada meteoro seleccionado a resolución nativa sobre la toma de referencia.
+4. El resultado se mostrará en pantalla con máxima fidelidad de color, cielo libre de halos y estrellas perfectamente definidas.
 
 #### Paso 7: Exportación y Sesión
 * **💾 Guardar Compuesto:** Exporta la imagen final fusionada en formato TIFF de 16 o 32 bits de alta profundidad.

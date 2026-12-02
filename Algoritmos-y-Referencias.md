@@ -93,6 +93,8 @@ El desarrollo de los módulos científicos de AstroLoom ha sido posible gracias 
   * Por la estandarización de las 88 constelaciones oficiales, la nomenclatura estelar y las compilaciones de cielo profundo que permiten proyectar y etiquetar el cielo sobre imágenes y panorámicas resueltas.
 * **Equipo de Investigación de Megvii:**
   * Por la arquitectura abierta de restauración de imagen **NAFNet** (*Simple Baselines for Image Restoration*).
+* **Proyecto Lensfun ([lensfun.github.io](https://lensfun.github.io/)):**
+  * A la comunidad y mantenedores de **Lensfun** por su base de datos abierta de perfiles ópticos XML (licencia CC-BY-SA / LGPL) y modelos matemáticos de distorsión y aberración cromática (`ptlens`, `poly3`), integrados como respaldo y descarga directa en AstroLoom.
 
 ---
 
