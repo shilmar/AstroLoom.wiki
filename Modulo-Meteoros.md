@@ -75,9 +75,9 @@ La tabla de culling es la herramienta central de supervisión del fotógrafo:
 #### Paso 7: Exportación y Sesión
 * **💾 Guardar Compuesto:** Exporta la imagen final fusionada en formato TIFF de 16 o 32 bits de alta profundidad.
 * **🚀 Enviar al Revelador:** Transfiere el resultado directamente a la pestaña *Editor / Revelador* para aplicar estirado GHS, curvas tonales o realce de color sin salir de AstroLoom.
-* **📑 Exportar PSD Multicapa:** Genera un archivo nativo de Adobe Photoshop (`.psd`) a 16 bits donde:
+* **📑 Exportar PSD Multicapa:** Genera un archivo `.psd` multicapa a 16 bits donde:
   * La capa base contiene la toma de referencia o suelo apilado.
-  * Cada meteoro se exporta en una **capa independiente** configurada en modo de fusión *Aclarar*, recortada estrictamente a su recuadro de delimitación (*bounding box*) para optimizar el peso del archivo a unos pocos cientos de megabytes. Esto te permite ajustar la opacidad, borrar imperfecciones o aplicar máscaras individuales en Photoshop.
+  * Cada meteoro se exporta en una **capa independiente** configurada en modo de fusión *Aclarar*, recortada estrictamente a su recuadro de delimitación (*bounding box*) para optimizar el peso del archivo a unos pocos cientos de megabytes. Esto te permite ajustar la opacidad, borrar imperfecciones o aplicar máscaras individuales en editores compatibles con PSD.
 * **💾 Guardar / Cargar Sesión (`.astrometeor`):** Permite guardar el estado completo del proyecto (rutas, clasificaciones y selecciones de la tabla de culling) para continuar el trabajo o re-exportar en cualquier momento futuro.
 
 ---

@@ -21,7 +21,7 @@ La atmósfera, la luna y los núcleos urbanos generan gradientes y cúpulas de l
 Permite modelar con precisión matemática la superficie del fondo cósmico y sustraerla o dividirla para lograr un cielo homogéneo, plano y libre de dominantes:
 
 * **Modelos Disponibles:**
-  * **Muestreo RBF (Puntos 2D) (Recomendado):** Interpolación multiescala bidimensional ejecutada de forma nativa en Rust (`fit_and_eval_rbf_proxy` y `apply_bg_model_fused`), similar a PixInsight DBE o GraXpert. Procesa imágenes Full-Frame de 24 MP en apenas 37 ms ($15.2\times$ más rápido que SciPy) y reduce en más de 1.3 GB el consumo de memoria RAM, modelando gradientes caóticos, asimétricos o con múltiples cúpulas urbanas.
+  * **Muestreo RBF (Puntos 2D) (Recomendado):** Interpolación multiescala bidimensional ejecutada de forma nativa en Rust (`fit_and_eval_rbf_proxy` y `apply_bg_model_fused`) mediante muestreo interactivo DBE. Procesa imágenes Full-Frame de 24 MP en apenas 37 ms ($15.2\times$ más rápido que SciPy) y reduce en más de 1.3 GB el consumo de memoria RAM, modelando gradientes caóticos, asimétricos o con múltiples cúpulas urbanas.
   * **Cuadrático (Grado 2):** Ajusta una superficie parabólica analítica suave para corregir viñeteo residual o resplandores amplios.
   * **Lineal (Grado 1):** Ajusta un plano inclinado bidimensional para rampas luminosas en una dirección fija.
 * **Herramientas de Muestreo Interactivo (Modo RBF):**
@@ -35,7 +35,7 @@ Permite modelar con precisión matemática la superficie del fondo cósmico y su
     * *Sustracción:* Para resplandores aditivos de luz (contaminación lumínica, claridad crepuscular o brillo lunar).
     * *División:* Para gradientes ópticos multiplicativos (viñeteo o transmisión óptica desigual).
 * **Botón "Auto Gradiente 1-Clic (ABE)" (Novedad v0.17.0):**
-  * Inspirado en el módulo ABE (*Automatic Background Extraction*) de Seti Astro.
+  * Extracción automática de fondo (*Automatic Background Extraction*).
   * Realiza un muestreo no supervisado instantáneo en el cielo libre de estrellas y suelo, genera una rejilla inteligente de muestras y extrae la superficie de gradiente RBF con un solo clic, sin necesidad de definir puntos manuales.
 * **Botón "Eliminar Gradientes":** Aplica la neutralización analítica sobre el fondo del cielo protegiendo el 100% de la silueta del terreno terrestre. La operación se integra por completo en el historial de **Deshacer (`Ctrl+Z`) y Rehacer (`Ctrl+Y`)**.
 
