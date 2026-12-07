@@ -106,7 +106,6 @@ Es el algoritmo más avanzado de la astrofotografía moderna. A diferencia de la
 * **Contraste Curva S:** Aumenta la pegada de la imagen oscureciendo sutilmente los tonos medios-bajos e iluminando los medios-altos.
 * **Medios Tonos:** Desplaza suavemente el centro de brillo global sin tocar los extremos de negro y blanco.
 
----
 
 ---
 

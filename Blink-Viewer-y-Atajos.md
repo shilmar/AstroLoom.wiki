@@ -8,7 +8,6 @@ AstroLoom incorpora un visor de inspección secuencial (*Blink Viewer*) diseñad
 * **Inspección de Zoom y Pan Sincronizados:** Examina detalles a escala 1:1 o cualquier factor de zoom; la posición se mantiene idéntica al conmutar entre fotogramas para verificar la puntualidad y el foco de las estrellas.
 * **Histograma y Estadísticas Dinámicas:** Representación gráfica en tiempo real de los canales RGB con percentiles de clipping para detectar subexposición o saturación excesiva.
 
----
 
 ---
 

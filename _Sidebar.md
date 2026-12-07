@@ -1,7 +1,6 @@
 ### AstroLoom Wiki
 * [[Inicio y Flujo General|Home]]
 * [[Arquitectura Motor Rust|Arquitectura-Motor-Rust]]
-* [[Algoritmos y Referencias|Algoritmos-y-Referencias]]
 
 ### Módulos Principales
 * [[1. Apilador (Stacker)|Modulo-Apilador]]

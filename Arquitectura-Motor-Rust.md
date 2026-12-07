@@ -1,7 +1,9 @@
 # Arquitectura y Motor Nativo en Rust (`astroloom_rs`)
 
-### ⚡ Motor de Cómputo Nativo en Rust (`astroloom_rs` en v0.21.0)
-A partir de las versiones **v0.14.0** a **v0.21.0**, AstroLoom incorpora un motor de cálculo numérico y renderizado de ultra-alta velocidad programado en Rust (`astroloom_rs` vía `PyO3`, `rust-numpy`, `rayon`, `nalgebra`, `realfft` y compresión paralela), totalmente integrado entre bastidores con la interfaz gráfica:
+### ⚡ Motor de Cómputo Nativo en Rust (`astroloom_rs` en v0.21.2)
+A partir de las versiones **v0.14.0** a **v0.21.2**, AstroLoom incorpora un motor de cálculo numérico y renderizado de ultra-alta velocidad programado en Rust (`astroloom_rs` vía `PyO3`, `rust-numpy`, `rayon`, `nalgebra`, `realfft` y compresión paralela), totalmente integrado entre bastidores con la interfaz gráfica:
+* **Desbloqueo UI en Revelado, Máscaras 2D y Endurecimiento Integral (v0.21.2):** Ejecución en segundo plano (`CallableTaskWorker`) con progreso y cancelación cooperativa para carga `.devloom`, *1-Click Start Astro-Reveal*, recorte multi-array y guardado; máscaras de Revelador en 2D `(H, W)` sin copias redundantes de 3 canales; validación estricta FFI y de shaders WGSL sin *panics*, protección de parsers XML/ALCAT/.devloom, descargas y exportaciones atómicas, detección automática de *bias* en `master_dark` CFA y paridad CPU/GPU en *Blend If*, *Vibrance* y GHS.
+* **Revelador GPU `wgpu` Paginado, Claridad Guiada, *Blend If* e Inpainting 32-bit (v0.21.1):** Cadena completa en `WgpuSessionRs` con *Prefix Reuse* en VRAM, exportación paginada `Rgba32Float` para sensores de 65+ MP, compositor de capas y teselas Zoom 1:1 en GPU, curvas RGB `f32` de 4096 niveles, `Claridad (Sin Halos)` + `Textura Fina` en $\log_2(Y)$, fusión condicional *Blend If*, inpainting no-local + membrana de Poisson 32-bit en `core/dust.py`, filtro de orden estadístico con árboles de Fenwick y pool `scratch::Buf` (`-65%` *page faults*).
 * **Cómputo GPU `wgpu`, Control de RAM `WorkGate` y Máscaras CoW (v0.21.0):** Aceleración GPU multiplataforma (`wgpu` sobre Vulkan/DX12/Metal) con pool de VRAM reciclado para ondículas à-trous, claridad, deconvolución RL, estirado y *Astro Denoise* residente en GPU con conmutación automática a CPU; semáforo de memoria `WorkGate` en Apilador y Meteoros; caché con compresión LZ4 (`SpillBufferCache`) sin desgaste SSD en borradores; máscaras dispersas `TiledMask256Rs` *Copy-on-Write*; planificador `JobPool` por slot; claridad equivariante en log-luminancia; paridad tonal exacta en Zoom 1:1 y máscaras opcionales en la capa de Estrellas.
 * **Optimización de UI, Paralelismo y RAM en el Revelador (v0.20.1):** Hilo de interfaz totalmente desbloqueado en previsualización, capas, guardado `.devloom` y exportación; micro-lotes `batch=4` y streaming de baja RAM en StarNet++ v2 y `.devloom`; cachés LRU por bytes; *Copy-on-Write* en Starless; nuevos kernels Rust para contaminación lumínica, PCC y deconvolución RGB; y exportación PSD con orden y máscaras algorítmicas exactas.
 * **Corrección Óptica `.lcp` en Rust y Viewport GPU GLSL 330 (v0.20.0):** Motor nativo `LensRemapGrid` con remapeo Lanczos-3, corrección de aberración cromática transversal (TCA), viñeteo y Auto-Crop integrado en todas las pestañas de la suite; junto a un viewport OpenGL GLSL 330 para LUT STF de 16 bits, split-view y rotación en GPU con fallback automático a CPU.
@@ -37,26 +39,10 @@ A partir de las versiones **v0.14.0** a **v0.21.0**, AstroLoom incorpora un moto
 * **Tiling ONNX y Filtro Guiado O(1):** Pre y post-procesado acelerado para StarNet++ v2 y NAFNet con ventanas 2D de Hann continuas, y refinado de bordes de horizonte con imágenes integrales (SAT) en ~21 ms.
 * **Resiliencia Automática (*Drop-in Fallback*):** Si en algún entorno el módulo binario no estuviera presente, AstroLoom conmuta de forma transparente y automática a su motor de reserva en Python/NumPy sin que el usuario experimente errores.
 
-### 🖥️ Cabecera de Telemetría Superior y Espacio Útil (v0.16.0 / v0.21.0)
+### 🖥️ Cabecera de Telemetría Superior y Espacio Útil (v0.16.0 / v0.21.2)
 Para maximizar el área de trabajo vertical dedicada al lienzo de revelado y apilado, se ha suprimido la barra de estado inferior (*status bar*), reubicando toda la información de diagnóstico y monitorización en la esquina superior derecha de la barra de pestañas:
-* **Insignia del Motor:** Identifica en todo momento la versión activa de la suite (`● AstroLoom Engine v0.21.0`).
+* **Insignia del Motor:** Identifica en todo momento la versión activa de la suite (`● AstroLoom Engine v0.21.2`).
 * **Píldora de Alerta Fallback GPU $\rightarrow$ CPU:** Si tu tarjeta gráfica se satura de memoria (VRAM) durante la ejecución de StarNet++ o AI Denoise, se enciende una píldora ámbar (`⚠️ Fallback CPU (VRAM)`) indicando que el proceso continuó en CPU de forma segura. Puedes pinchar en ella para ocultarla.
 * **Monitor de RAM en Tiempo Real:** Muestra el porcentaje y los gigabytes de memoria en uso del sistema operativo (`RAM: XX% (used / total GB)`), actualizado mediante telemetría cada 2.5 segundos.
 * **Botón de Registro de Actividad:** Abre una ventana flotante con el histórico cronológico de operaciones, advertencias, tiempos de ejecución y telemetría de depuración.
 
----
-
-AstroLoom opera internamente en **precisión de coma flotante de 32 bits** sin pérdidas de rango dinámico. En la barra superior encontrarás las pestañas de sus diferentes módulos:
-
-| Módulo | Función Principal |
-| :--- | :--- |
-| **1. Apilador (Stacker)** | Alinea decenas de tomas del cielo para reducir ruido digital y fusiona el paisaje terrestre con máscara de horizonte. |
-| **2. Revelador / Editor** | Motor no destructivo de procesado astronómico: estirado hiperbólico (GHS), desacoplo de estrellas con IA, resplandor cósmico Orton y capas. |
-| **3. Eclipses (HDR)** | Fusión de tomas con diferentes tiempos de exposición para revelar desde la luna hasta los filamentos tenues de la corona solar. |
-| **4. Eclipses (Collage)** | Monta la evolución cronológica del eclipse a lo largo de una trayectoria estética sobre el paisaje. |
-| **5. Startrails** | Genera trazas circulares continuas o con efecto cometa eliminando aviones y satélites. |
-| **6. Lluvias de Meteoros** | Detecta bólidos en cientos de tomas, los reproyecta al radiante celeste compensando la rotación terrestre y los compone con flujo neto. |
-| **7. Panorámicas** | Une mosaicos multi-panel horizontal y vertical con compensación de estrellas y terreno. |
-| **8. Configuración** | Preferencias de aceleración por GPU, rutas de StarNet++ e idioma. |
-
----

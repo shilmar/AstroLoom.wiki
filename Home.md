@@ -4,7 +4,6 @@ Bienvenido a la guía oficial de **AstroLoom**, una suite integral diseñada esp
 
 Este manual ha sido redactado pensando en fotógrafos y aficionados: **sin fórmulas matemáticas complejas ni jerga técnica innecesaria**, explicando qué hace cada botón, para qué sirve cada control deslizante y cuál es el flujo de trabajo paso a paso más eficiente para lograr resultados espectaculares.
 
----
 
 ---
 
@@ -19,8 +18,24 @@ Para iniciar AstroLoom en Windows de la manera más cómoda y sin ventanas negra
 ### 🐞 Modo Diagnóstico y Depuración en Windows (`astroloom_debug.bat`, Novedad v0.18.0)
 Si experimentas problemas técnicos, deseas reportar una incidencia o necesitas inspeccionar la traza completa de consola:
 * Haz **doble clic sobre `astroloom_debug.bat`** en la carpeta principal del proyecto.
-* Lanza AstroLoom manteniendo una ventana de consola secundaria activa donde se muestran en tiempo real las trazas completas (*stack traces*), eventos de inicialización de GPU DirectML y registros de `LogHub`.
+* Activa automáticamente `ASTROLOOM_DEBUG=1` y lanza AstroLoom manteniendo una ventana de consola secundaria activa donde se muestran en tiempo real las trazas completas (*stack traces*), eventos de inicialización de GPU DirectML y registros de `LogHub` (guardados también en `%LOCALAPPDATA%\AstroLoom\logs\astroloom.log` y `crash.log`).
 * En caso de cierre o excepción inesperada, la ventana no se cerrará automáticamente, permitiéndote copiar el diagnóstico o capturar la pantalla.
+
+---
+
+AstroLoom opera internamente en **precisión de coma flotante de 32 bits** sin pérdidas de rango dinámico. En la barra superior encontrarás las pestañas de sus diferentes módulos:
+
+| Módulo | Función Principal |
+| :--- | :--- |
+| **1. Apilador (Stacker)** | Alinea decenas de tomas del cielo para reducir ruido digital y fusiona el paisaje terrestre con máscara de horizonte. |
+| **2. Revelador / Editor** | Motor no destructivo de procesado astronómico: estirado hiperbólico (GHS), desacoplo de estrellas con IA, resplandor cósmico Orton y capas. |
+| **3. Eclipses (HDR)** | Fusión de tomas con diferentes tiempos de exposición para revelar desde la luna hasta los filamentos tenues de la corona solar. |
+| **4. Eclipses (Collage)** | Monta la evolución cronológica del eclipse a lo largo de una trayectoria estética sobre el paisaje. |
+| **5. Startrails** | Genera trazas circulares continuas o con efecto cometa eliminando aviones y satélites. |
+| **6. Lluvias de Meteoros** | Detecta bólidos en cientos de tomas, los reproyecta al radiante celeste compensando la rotación terrestre y los compone con flujo neto. |
+| **7. Panorámicas** | Une mosaicos multi-panel horizontal y vertical con compensación de estrellas y terreno. |
+| **8. Configuración** | Preferencias de aceleración por GPU, rutas de StarNet++ e idioma. |
+
 
 ---
 
@@ -43,4 +58,3 @@ flowchart TD
     K --> L["12. Exportar a TIFF 16-bit o PSD Multicapa con Máscaras"]
 ```
 
----
