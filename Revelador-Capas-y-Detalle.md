@@ -20,13 +20,13 @@ Esta sección permite separar la fotografía en dos realidades independientes: e
 #### 🚀 Estirado Adaptativo RGB (Starless)
 * **Botón "Estirado Adaptativo RGB":** Ubicado directamente bajo la selección de vista del panel StarNet y accesible también desde los controles de la tarjeta de capa *Fondo Nebular (Starless)*.
 * **Propósito:** Aplica un estirado no lineal analítico MTF calibrado específicamente para el fondo galáctico sin estrellas. Aísla de forma matemática el cielo mediante la máscara de horizonte, evitando que las sombras oscuras del terreno o el horizonte alteren la mediana y el rango dinámico de las nebulosas.
-* **Parámetros configurables en la tarjeta de capa:**
-  * **Fondo Objetivo (Target BG):** Nivel de brillo medio asignado al fondo cósmico tras el estirado (por defecto 18%).
-  * **Recorte Sombras (σ):** Nivel de corte de punto negro en unidades de dispersión estadística MAD (por defecto 3.0σ), maximizando el contraste sin empastar estructuras débiles.
-  * **Realce Saturación:** Multiplicador del canal de saturación HSV (por defecto +50% / 1.5x) para exaltar la crominancia del polvo interestelar y nebulosas de emisión.
-  * **Difuminado Horizonte:** Radio gaussiano en píxeles para una transición imperceptible entre el cielo estirado y el suelo base.
-  * **Desvincular Canales (Unlinked):** Calcula de forma independiente las curvas de los canales R, G y B, eliminando dominantes frías o verdes del sensor y destacando la calidez dorada del núcleo galáctico.
-* **Totalmente No Destructivo:** Compatible con `Ctrl+Z` / `Ctrl+Y`, preservando la base lineal intacta en memoria para reajustes ilimitados.
+* **Parámetros configurables en la tarjeta de capa (icono ⚙️):**
+  * **Fondo Objetivo:** Nivel de brillo medio asignado al fondo cósmico tras el estirado (por defecto 15%).
+  * **Corte Sombras (σ):** Nivel de corte de punto negro en unidades de dispersión estadística MAD (por defecto 2.0σ), maximizando el contraste sin empastar estructuras débiles.
+  * **Saturación:** Multiplicador del canal de saturación HSV (por defecto 2.5x) para exaltar la crominancia del polvo interestelar y nebulosas de emisión.
+  * **Suavizado Borde:** Radio gaussiano en píxeles (por defecto 2 px) para una transición imperceptible entre el cielo estirado y el suelo base.
+  * **Canales RGB independientes:** Calcula de forma independiente las curvas de los canales R, G y B, eliminando dominantes frías o verdes del sensor y destacando la calidez dorada del núcleo galáctico.
+* **Totalmente No Destructivo y Reajustable:** Compatible con `Ctrl+Z` / `Ctrl+Y`, preservando la base lineal intacta en memoria para modificar los parámetros y volver a pulsar **Estirado Adaptativo RGB** tantas veces como sea necesario.
 
 #### Controles de Textura de Polvo Galáctico
 * **Claridad Textura (Novedad v0.17.0 / unificada en v0.21.0):** Realce avanzado de textura y micro-estructuras finas mediante filtro bilateral con preservación de bordes, modulado por una máscara analítica en campana de medios tonos $4L(1-L)$ para no levantar grano en fondos oscuros ni crear halos en altas luces.
@@ -43,6 +43,7 @@ Esta sección permite separar la fotografía en dos realidades independientes: e
 * **Reducción de Ruido por IA (NAFNet / ONNX Runtime):**
   * Motor neuronal convolucional especializado (*Nonlinear Activation Free Network*) ejecutado localmente sin dependencias en la nube.
   * Diseñado para suprimir el grano profundo en fondos estelares y paisajes nocturnos de alta sensibilidad ISO, blindando el filo de las estrellas y el micro-contraste estructural de las nebulosas.
+  * En escenas con máscara de horizonte, protege el suelo terrestre (`sky_mask`) omitiendo teselas puramente de suelo para evitar lavado de texturas en el paisaje, e incluye un botón dedicado `↻` (o `Ctrl+Clic` sobre el botón de IA) para forzar el recálculo de la inferencia sin tener que volver a estirar la imagen.
 
 #### ✨ Efecto Orton y Glow Específico para Polvo Galáctico
 Crea un halo de luz celestial suave y etéreo alrededor de las partes más luminosas de la galaxia, emulando la técnica analógica inventada por Michael Orton.
@@ -150,8 +151,10 @@ Diseñado para fotógrafos que disparan con filtros de doble banda estrecha ($H\
 Cuando realizamos una fotografía de paisaje nocturno, el suelo terrestre suele quedar demasiado oscuro o con una temperatura de color incompatible con el cielo.
 * **Exposición Suelo (EV):** Sube o baja la luz del suelo de forma independiente respecto al cielo (rango de -3.0 EV a +3.0 EV).
 * **Tono / Temperatura Suelo:** Permite darle un matiz más frío o cálido al paisaje terrestre sin contaminar el cielo estrellado.
-* **Supresión de Halos en Horizonte (Anti-Halo):** Algoritmo de oscurecimiento selectivo guiado por caja delimitadora en la frontera tierra/cielo. Erradica rebordes claros y flecos artificiales en siluetas de montañas, edificios o árboles sin degradar texturas interiores.
-* **Desplazamiento Perimétrico de Borde (Edge Shift):** Permite desplazar subpíxelmente el límite de la máscara hacia el cielo o el suelo, ajustando con precisión microscópica la transición óptica en horizontes complejos.
+* **Supresión de Halos en Horizonte (Anti-Halo):** Algoritmo bidireccional de supresión de rebordes en la frontera tierra/cielo. Atenúa tanto halos claros sobre siluetas oscuras (percentil $P_{75}$ en suelo erosionado) como halos oscuros en el borde del cielo (mediana local anti-estrellas), e incluye suavizado cromático guiado para suavizar costuras de color sin degradar roca iluminada ni follaje fino.
+* **Desplazamiento de Borde (`Desplazar Borde`):** Permite contraer o expandir la máscara (`-8` a `+8 px`) para ajustar con precisión la transición entre cielo y suelo.
+* **Suavizado de Frontera (`Suavizado Frontera`) e `Inspeccionar Borde 1:1`:** Control de suavizado guiado de transición (`0` a `20 px`) sincronizado entre el panel de Suelo y su tarjeta de capa, acompañado del botón **Inspeccionar Borde 1:1** que centra automáticamente la vista `1:1` sobre la transición del horizonte para calibrar recorte y anti-halo sin perder la vista general al regresar a *Fit*.
+* **Aislamiento Espacial de Filtros entre Cielo y Suelo:** Los filtros de Claridad, Textura, Enfoque, Dehaze y Orton aíslan el otro lado de la frontera antes de filtrar para evitar halos brillantes u oscuros en la línea de horizonte, preservando intacta la zona externa a la máscara.
 * **Sincronización Pre-Estirado Lineal y Aislamiento de Capa:** Los ajustes de suelo operan en dos niveles rigurosamente desacoplados: ajustes físicos lineales en espacio float32 (EV lineal, sombras, reducción de ruido y supresión de halos) y ajustes tonales de capa post-estirado. Asimismo, la miniatura de la capa en el Gestor de Capas aísla estrictamente el suelo multiplicando por $(1 - \text{sky\_mask})$, eliminando sobreexposiciones parásitas provenientes del cielo.
 * **Memoria de Suelo:** Si capturaste una toma durante la hora azul o con larga exposición para el suelo, AstroLoom la recuerda y mantiene sus valores de exposición calibrados.
 
@@ -201,19 +204,24 @@ El compositor multicapa de AstroLoom ofrece un flujo de composición por capas n
   - **Actualización Selectiva por Rectángulos Sucios (*Dirty-Rects*):** El lienzo solo repinta el área modificada por la punta del pincel sobre un búfer RGBA persistente, eliminando la creación de imágenes completas en memoria y permitiendo trazos fluidos en imágenes 4K u 8K.
   - **Caché Multinivel de Mipmaps:** Las máscaras de pincel generan representaciones de resolución intermedia (`preview` ≤1600 px y `draft` ≤800 px) de forma perezosa con control de versiones para evitar recalculaciones durante el arrastre de deslizadores.
   - **Atajos Ergonómicos:** Ajusta el radio con `[` y `]`, varía el tamaño con la rueda del ratón manteniendo pulsado, o conmuta temporalmente a modo goma de borrar manteniendo pulsado `Shift`.
+  - **Inicialización desde Cielo / Suelo (`+ Máscara Suelo` / `+ Máscara Cielo`):** También puedes generar la máscara inicial de una capa de pincel a partir del horizonte de la escena (o detectándolo con IA) y refinarla después pintando o borrando manualmente.
 * **Máscaras Vectoriales Analíticas en el Lienzo (Novedad v0.15.0):**
   - **Filtro Graduado Lineal (Lineal):** Diseñado para corregir o matizar gradientes de contaminación lumínica, viñeteo asimétrico o brillo crepuscular.
     - Se evalúa de manera continua y analítica mediante kernels Rust Rayon (`compute_linear_gradient_rs`).
     - **Manipulador Directo en Pantalla (Gizmo):** Haz clic y arrastra directamente sobre el lienzo para orientar la línea de inicio y fin, desplazar la posición o ajustar el punto medio de transición.
     - **Perfiles de Degradado:** Permite alternar entre curva suave *Smoothstep (Hermite)*, respuesta *Lineal*, caída *Exponencial* o degradado simétrico *Reflejado*.
   - **Filtro Graduado Radial / Elíptico (Radial):** Diseñado para centrarse en objetos celestes específicos (núcleo de la Vía Láctea, Galaxia de Andrómeda, nebulosas de emisión o cúmulos estelares).
-    - Permite definir de forma interactiva el centro, radio horizontal ($R_x$), radio vertical ($R_y$), ángulo de rotación libre y suavizado periférico (*feather*).
-    - Evaluado analíticamente en Rust Rayon (`compute_radial_gradient_rs`) con previsualización fluida a 60 FPS sin asignaciones de memoria intermedias.
-  - **Restricción Espacial Automática (Edge-Snapping al Suelo/Cielo):**
-    - En el panel de propiedades de cualquier máscara vectorial lineal o radial, puedes elegir la restricción espacial:
-      - `Sin restricción (Todo)`: Afecta a toda la escena de borde a borde.
-      - `Solo Cielo`: La máscara vectorial se intersecta automáticamente con la segmentación de horizonte de IA, afectando exclusivamente a la bóveda celeste sin tocar el terreno.
-      - `Solo Suelo`: La máscara vectorial se restringe exclusivamente al paisaje terrestre, evitando desbordarse hacia las estrellas.
+    - Permite definir de forma interactiva el centro, radio horizontal ($R_x$), radio vertical ($R_y$), ángulo de rotación libre y suavizado periférico (*feather*), tanto en vista *Ajustar (Fit)* como en **Zoom `1:1`** (manteniendo `Ctrl` al arrastrar un tirador cardinal para conservar un círculo perfecto en píxeles).
+    - Evaluado analíticamente en Rust Rayon (`compute_radial_gradient_rs`) con previsualización fluida a 60 FPS sin asignaciones de memoria intermedias y sincronización bidireccional con los deslizadores del panel y la opción **Previsualizar Máscara en Lienzo** (superposición en rojo rubí).
+  - **Máscara de Capa de Recorte en Capas de Ajuste (Radial, Lineal, Luminancia y Color):**
+    - Además de las capas ráster y de estrellas, las capas de **Gradiente Radial**, **Gradiente Lineal**, **Luminancia** y **Color HSV** admiten una segunda **Máscara de Capa** pintable para restringir el ajuste solo a una parte de la imagen (por ejemplo, crear una máscara radial o de luminancia y borrarla con el pincel sobre el suelo o sobre un objeto concreto). Activa **Previsualizar Máscara en Lienzo** (o haz doble clic en la miniatura de la capa) para visualizar en rojo rubí la máscara espacial activa directamente sobre el visor, incluida la **Capa de Estrellas**.
+    - **Doble Miniatura:** La miniatura izquierda representa la selección base (clic para ajustar parámetros de luminancia/color o arrastrar el gizmo vectorial del radial/lineal; su casilla *Invertir* invierte la selección base) y la miniatura derecha (`+ M`) gestiona la máscara de recorte (clic para añadirla/pintar, desactivando temporalmente el gizmo mientras usas el pincel).
+    - Usa **`+ Revelar Todo`** (para borrar zonas puntuales), **`+ Ocultar Todo`** (para pintar dónde actúa), **`+ Máscara Suelo`** / **`+ Máscara Cielo`** o **`Quitar Máscara`** desde el panel de definición de máscara; la exportación PSD exporta automáticamente la máscara combinada resultante.
+  - **Restricción Espacial Automática (`Limitar a:` — Edge-Snapping al Suelo/Cielo):**
+    - En el panel de definición de máscara de capas de **Pincel**, **Luminancia**, **Color HSV**, **Gradiente Lineal**, **Gradiente Radial**, **Ráster** y **Estrellas**, puedes elegir la restricción espacial en el selector **«Limitar a:»**:
+      - `Sin límite (Toda la escena)`: Afecta a toda la escena de borde a borde.
+      - `Imantar / Solo Cielo`: La máscara se intersecta automáticamente con la segmentación de horizonte de IA, afectando exclusivamente a la bóveda celeste sin tocar el terreno.
+      - `Imantar / Solo Suelo`: La máscara se restringe exclusivamente al paisaje terrestre, evitando desbordarse hacia las estrellas.
 
 * **Transformación Espacial 2D y Capas Ráster Externas (Novedad v0.15.0):**
   - **Importación de Capas Ráster:** Pulsa el botón **«+ Ráster»** para cargar cualquier imagen externa astronómica o procesada (TIFF, FITS, PNG o JPG) directamente como una nueva capa independiente en la pila.
@@ -225,13 +233,13 @@ El compositor multicapa de AstroLoom ofrece un flujo de composición por capas n
   - **Miniatura Dual Interactiva:**
     - Las capas ráster presentan dos miniaturas diferenciadas: la miniatura de la **Imagen** (izquierda) y la miniatura de la **Máscara de Capa** (derecha).
     - Haz clic en la miniatura de la imagen para ajustar parámetros tonales, curvas, traslación y escala.
-    - Haz clic en la miniatura de la máscara para pintar con el pincel espacial, invertirla o asociarle un degradado vectorial.
+    - Haz clic en la miniatura de la máscara para pintar con el pincel espacial, invertirla o aplicar/sustituir rápidamente una máscara **`+ Máscara Suelo`** o **`+ Máscara Cielo`** (disponibles incluso cuando la capa ya tiene una máscara creada).
   - **Fluidez y Modo Borrador (Draft Mipmaps):**
     - Durante la manipulación y arrastre en el lienzo, AstroLoom conmuta de forma automática a pirámides de mipmaps de alta velocidad (≤1000 px) y activa una caché incremental de subcomposición $O(1)$, garantizando una tasa de refresco constante de 60 a 144 FPS sin congelamientos de la interfaz.
 
 * **Gestor Avanzado de Presets con Modulación de Intensidad y Capas Preparadas (v0.15.0 / v0.19.4):**
   - Abre el diálogo interactivo de presets de revelado (`DeveloperPreset v1.2`) desde el botón de la barra superior.
-  - **Presets Adaptativos y Capas Preparadas (v0.19.4):** Al guardar un preset puedes elegir qué bloques incluir (*Tono y Suelo*, *Color*, *Estrellas y Detalles*), activar **Auto-MTF si es lineal** y adjuntar capas de máscara preparadas sin sobrescribir las máscaras locales del usuario.
+  - **Presets Adaptativos y Capas Preparadas (v0.19.4 / v0.23+):** Al guardar un preset puedes elegir qué bloques incluir (*Tono y Suelo*, *Color*, *Estrellas y Detalles*), activar **Auto-MTF si es lineal** y adjuntar capas de máscara preparadas sin sobrescribir las máscaras locales del usuario. De fábrica se incluyen 4 presets adaptativos v1.2: *Vía Láctea Adaptativa (Banda Reflejada)*, *Núcleo Sagitario Dorado*, *Paisaje Nocturno Equilibrado* (sin requerir StarNet++) y *Vía Láctea Invernal / Cygnus*.
   - **Galería Visual de Tarjetas (*Cards*, v0.16.0):** Visualización interactiva y limpia mediante tarjetas gráficas estilizadas con previsualización para una selección intuitiva.
   - **Guardado Seguro sin Máscaras (v0.16.0):** Los presets guardados omiten automáticamente las máscaras locales de pincel o vectoriales de usuario para no alterar ni sobreescribir las máscaras propias de la fotografía receptora.
   - **Deslizador de Intensidad (0% a 150%):** Permite modular la fuerza del preset de forma continua mediante interpolación lineal segura (*lerp*):
@@ -256,22 +264,26 @@ El compositor multicapa de AstroLoom ofrece un flujo de composición por capas n
     - **Máscara de Pincel Espacial Integrada:** Puedes pintar o borrar sobre la capa ráster con el pincel interactivo (`[ / ]` para tamaño, `Shift` para borrar) para aplicar el filtro coronal exclusivamente en las regiones de interés (por ejemplo, protegiendo las protuberancias o aislando los streamers exteriores).
     - **Ajustes y Curvas Dedicadas:** Cada capa ráster cuenta con sus propios controles tonales (EV, contraste, sombras, luces, balance) y su propia curva spline LUT independiente.
 * **Capas de Ajuste Personalizadas:** Crea capas locales para iluminar un árbol, apagar una farola o dar volumen a una nube.
+* **Orden de Pila y Bloqueo de Fondo (Revelador v2):** En sesiones nuevas (y proyectos migrados a v2), las capas se evalúan siempre de **abajo hacia arriba** (coincidiendo con la lista visual, la vista previa de máscaras y la exportación PSD). Además, las capas base (`Fondo Base` / `Fondo Nebular (Starless)`) quedan ancladas al fondo de la pila para evitar que capas de ajuste o ráster queden por debajo.
+* **Estampar Visible (`Ctrl + Alt + Shift + E`):** Fusiona el resultado actual de la pila (a resolución nativa) en una nueva capa ráster superior sin eliminar las capas originales, ideal para aplicar procesos destructivos o máscaras sobre la mezcla conservando el historial editable.
+* **Auto-STF no Destructivo en la Barra del Lienzo:** El botón **`Auto-STF`** aplica un estirado automático MTF solo en pantalla para inspeccionar tomas FITS/RAW lineales (en vista Fit, Zoom 1:1 y comparador Antes/Después) sin tocar deslizadores, historial ni exportación; se desactiva al pulsar de nuevo o al realizar cualquier ajuste real de revelado.
+* **Inspector Flotante FITS / EXIF / `.devloom`:** Disponible sin decodificar la imagen desde el **Revelador** (botón **`Info`** o **`Alt + I`**, con conmutador entre la imagen origen y el manifiesto `.devloom`), el **Apilador** (botón **`Info / FITS`** para la pestaña activa: `Lights`, `Darks`, `Flats`, `Bias` o `Suelo`) y el **Visor Blink** (botón **`Info / FITS`** o tecla **`I`**). Incluye tira resumen con claves clave (`EXPTIME`, `GAIN`, `CCD-TEMP`, `FILTER`, `DATE-OBS`, `RA`/`DEC`, ISO/apertura/focal), filtro instantáneo y botón **Copiar**.
 * **Exportación Profesional y Redes Sociales (Novedad v0.18.0):**
   - **Botón de Exportación Unificado (`ExportButton`):** Disponible de manera consistente en todos los módulos creativos (Revelador, Eclipses HDR, Eclipses Collage, Startrails, Meteoros y Panorámicas). Al pulsar sobre el icono principal ejecuta la exportación por defecto, y mediante su flecha desplegable permite elegir entre:
     - *Exportación Maestra:* Archivo TIFF de 16 bits sin pérdidas o proyecto PSD multicapa con máscaras reales editables.
     - *Exportar para Web y Redes Sociales...:* Abre el nuevo diálogo optimizador interactivo (`WebExportDialog`).
   - **Diálogo de Exportación Web y Redes Sociales (`WebExportDialog`, Novedad v0.18.0):**
-    - **Plantillas Predefinidas de Aspecto y Resolución:** Ajusta al instante la imagen a los estándares de publicación sin deformar el encuadre:
-      - *Instagram Cuadrado (1:1):* $1080 \times 1080\text{ px}$.
-      - *Instagram Retrato (4:5):* $1080 \times 1350\text{ px}$ (máxima superficie en feed móvil).
-      - *Stories / Reels / TikTok (9:16):* $1080 \times 1920\text{ px}$.
-      - *Twitter / X Paisaje (16:9):* $1200 \times 675\text{ px}$.
-      - *AstroBin Máxima Calidad:* $3840\text{ px}$ en el lado mayor (Ultra HD 4K).
-      - *Web General / Portafolio:* $1920\text{ px}$ en el lado mayor (Full HD).
+    - **Presets de Resolución y Reescalado sin Interpolación:** Ajusta al instante el tamaño de salida manteniendo la relación de aspecto:
+      - *Original (100%):* Mantiene la resolución nativa completa.
+      - *50% sin interpolación (2×2) y 25% sin interpolación (4×4):* Reducción mediante promediado exacto de bloques `2×2` o `4×4` sin interpolación cruzada entre vecinos ni *ringing* en estrellas puntuales (en recortes no divisibles entre 2 o 4, descarta hasta 1–3 px del borde derecho/inferior).
+      - *4K UHD ($3840\text{ px}$ lado largo)*, *Web / Portfolio ($2048\text{ px}$ lado largo, por defecto)*, *Full HD ($1920\text{ px}$ lado largo)*, *Instagram / Vertical ($1350\text{ px}$ lado largo)* y *Personalizado...*: Reescalado Lanczos de alta fidelidad (o *binning* exacto si la resolución coincide con un factor entero `2×` o `4×`).
     - **Conversión de Espacio de Color sRGB:** Transforma matemáticamente el espacio lineal de 32 bits al perfil estándar internacional sRGB, evitando que los colores y la saturación se apaguen o distorsionen al subir la foto a plataformas web y aplicaciones móviles.
     - **Máscara de Enfoque Adaptativa (USM Post-Escalado):** Compensa la suavización natural generada por el algoritmo de reducción de resolución mediante un filtro de nitidez adaptativo con controles de *Cantidad* y *Radio*, resaltando estrellas puntuales y detalles nebulares sin producir halos.
     - **Firmas y Marcas de Agua:** Permite estampar texto de copyright o un logotipo PNG transparente con posicionamiento en 9 cuadrantes (esquinas, centros y bordes), control de escala porcentual y deslizador de opacidad (transparencia).
-    - **Control Fino de Compresión JPEG / WebP:** Deslizador de calidad porcentual que calcula y muestra en tiempo real una estimación exacta del peso del archivo en disco (KB/MB) antes de guardarlo.
+    - **Control Fino de Compresión JPEG / WebP:** Deslizador de calidad porcentual que calcula y muestra en tiempo real una estimación exacta del peso del archivo en disco (KB/MB) antes de guardarlo (o de ambos archivos en modo carrusel).
+    - **Comparativa / Redes (Antes/Después y Carrusel):** Permite exportar en un clic sin pasar por otro editor:
+      - *Modos de salida:* **Imagen única (Normal)**, **Imagen partida 50/50 (Vertical u Horizontal)** con línea divisoria opcional, y **Carrusel de 2 imágenes** (genera dos archivos consecutivos con sufijos y exactamente las mismas dimensiones, enfoque, calidad y perfil sRGB).
+      - *Fuentes de comparación:* **Foto limpia vs Anotaciones (Plate Solver)** (cuando existen constelaciones/estrellas/Messier en el Revelador o Panorámicas), **Sin revelar (Base lineal) vs Revelado** (en el Revelador) y **Toma única externa** (permite elegir un RAW, FITS, TIFF, PNG o JPEG como imagen «Antes», aplicando auto-estirado si es lineal).
   - **TIFF 16-bit:** Para impresión o archivo maestro de máxima calidad.
   - **PSD Multicapa:** Exporta el proyecto completo conservando cada capa separada (Cielo, Suelo, Estrellas, Fondo Nebular, Capas Ráster con transformaciones afines espaciales 2D y Capas de Ajuste) y **con sus máscaras de capa reales y editables**, listas para continuar trabajando en cualquier editor compatible con PSD sin perder nada.
 
@@ -281,9 +293,13 @@ El compositor multicapa de AstroLoom ofrece un flujo de composición por capas n
 AstroLoom permite congelar y reanudar todo tu flujo de trabajo en cualquier momento sin perder precisión ni calidad fotométrica.
 
 * **¿Qué es un archivo `.devloom`?**
-  * Es un contenedor comprimido (ZIP estándar) autocontenido que almacena el archivo `project.json` con todos los parámetros de revelado (deslizadores de exposición, contraste, GHS, balances, MTF, curvas tonales splines), las máscaras espaciales de ajuste local y las capas ráster de filtros coronales en formato **PNG de 16 bits sin pérdida** (`uint16`) dentro de la carpeta `rasters/`.
+  * Es un contenedor comprimido (ZIP estándar) autocontenido que almacena el archivo `project.json` con todos los parámetros de revelado (deslizadores de exposición, contraste, GHS, balances, MTF, curvas tonales splines, versión de pipeline de composición `pipeline_version`), las máscaras espaciales de ajuste local y las capas ráster de filtros coronales en formato **PNG de 16 bits sin pérdida** (`uint16`) dentro de la carpeta `rasters/`.
+* **Compatibilidad y Migración de Proyectos Antiguos (v1 → v2):**
+  * Los archivos `.devloom` creados antes de la versión 2 se abren automáticamente en modo legado (`v1`, orden *top-down* cuando no hay capas de imagen) para respetar su aspecto original. Al abrir uno, aparece el botón **`Migrar a Revelador v2 (orden inferior→superior)...`** en el Gestor de Capas: al pulsarlo muestra un aviso de confirmación sobre posibles cambios visuales, permite probar el resultado al instante, revertirlo con `Ctrl + Z` y guardar el proyecto solo si te convence.
 * **Empaquetado de Capas StarNet:**
   * Si desacoplaste las estrellas con StarNet++, AstroLoom guarda dentro del `.devloom` las capas de *Fondo Nebular* y *Estrellas* en formato **TIFF comprimido de 16 bits** (`uint16`). Al reabrir el proyecto, tus capas separadas estarán listas inmediatamente sin necesidad de volver a ejecutar la red neuronal.
+* **Incrustación Automática de Base en Temporales de Transferencia:**
+  * Al guardar un `.devloom` que proviene de una exportación temporal de **Eclipse** (HDR/Collage), **Startrails**, **Meteoros** o **Panorámica** (así como de una imagen recortada o que ya tenía base incrustada), AstroLoom guarda la imagen base dentro del propio contenedor (`base/cropped_base.png`, PNG de 16 bits) para que futuras regeneraciones o limpiezas de `%TEMP%` no rompan la sesión. Al abrirlo, usa directamente esa base incrustada sin depender del TIFF externo (aumentando el tamaño del `.devloom`, especialmente en panorámicas grandes). Las imágenes propias del **Apilador** siguen referenciándose externamente salvo recorte o StarNet++.
 * **Flujo de Trabajo y Atajos:**
   * **Guardar Proyecto (`Ctrl + S`):** Si el proyecto ya fue guardado previamente, sobrescribe los cambios de forma instantánea. Si es la primera vez, abre el diálogo para elegir ubicación y nombre.
   * **Guardar Como... (`Ctrl + Shift + S`):** Guarda una copia independiente del proyecto con otro nombre o en otra carpeta.
@@ -292,9 +308,14 @@ AstroLoom permite congelar y reanudar todo tu flujo de trabajo en cualquier mome
 * **Barra de Progreso y Reporte Paso a Paso:**
   * Las operaciones de guardado y apertura muestran un diálogo de progreso modal interactivo (`QProgressDialog`) y notifican cada etapa en el Registro de Actividad (empaquetado de capas, compresión de máscaras de 16 bits, verificación de integridad).
 * **Protección contra Pérdida de Trabajo:**
-  * Cuando realizas cambios en los controles o capas, el título de la ventana muestra un asterisco (`*`) indicando cambios pendientes. Si intentas abrir otro archivo sin guardar, AstroLoom te preguntará si deseas guardar los cambios antes de continuar.
+  * Cuando realizas cambios en los controles o capas, el título de la ventana muestra un asterisco (`*`) indicando cambios pendientes. Si intentas abrir otro archivo o enviar una nueva imagen desde otro módulo (Apilador, Eclipses HDR/Collage, Startrails, Meteoros o Panorámicas) con cambios sin guardar, AstroLoom te preguntará qué hacer antes de continuar (y si el proyecto actual ya está guardado, lo reemplazará en silencio).
+  * Toda imagen enviada desde otro módulo se abre como un proyecto nuevo (`Proyecto: Sin guardar *`), de modo que al pulsar `Ctrl + S` tendrás que asignarle un nombre nuevo y, si intentas cerrar sin guardarlo, recibirás un aviso.
 * **Asistente de Re-vinculación de Imágenes Base:**
   * Si la imagen base original fue movida a otra carpeta o disco, AstroLoom detecta la ausencia y te muestra un diálogo con el **nombre exacto del archivo que busca**, permitiéndote localizarlo con un solo clic y continuar trabajando sin inconvenientes.
+* **Historial Visual y Salto Multi-Paso (`Historial` encima del Histograma):**
+  * En el panel derecho, justo encima del **Histograma RGB en Vivo**, dispones de la sección colapsable **`Historial`** (cerrada por defecto). Al desplegarla muestra cronológicamente el punto inicial, cada operación realizada con su nombre descriptivo, el **estado actual (`●`)** y en cursiva atenuada los pasos deshechos que aún puedes rehacer.
+  * Los ajustes consecutivos sobre un mismo parámetro deslizante se agrupan en un solo paso para mantener el historial limpio.
+  * Selecciona cualquier paso anterior o futuro en la lista y pulsa **`Deshacer N pasos hasta aquí`** / **`Rehacer N pasos hasta aquí`** (o haz **doble clic** sobre la fila) para saltar varios pasos de golpe. Si realizas una nueva edición tras retroceder, se descartan los pasos futuros posteriores a ese punto.
 * **Historial Limpio:**
   * Al abrir un proyecto `.devloom`, el historial de Deshacer / Rehacer (`Ctrl+Z` / `Ctrl+Y`) se reinicia tomando el estado del proyecto como punto de partida base, evitando saltar accidentalmente a imágenes de sesiones anteriores.
 

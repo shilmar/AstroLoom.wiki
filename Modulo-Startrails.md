@@ -2,6 +2,12 @@
 
 Especializado en transformar cientos de fotos fijas en espectaculares círculos de movimiento celeste con acumulación secuencial en streaming SIMD y recuperación cartesiana de color en Rust (`accumulate_startrail_step_rs` y `recover_star_trail_colors_rs`).
 
+* **Flujo y Secciones de Trabajo:**
+  1. `1. Calibración y Tomas`: carga las tomas *Lights*, *Darks*, *Flats*, *Bias* y *Suelo*.
+  2. `Corrección Óptica de Lente (.lcp)`: activa opcionalmente la rectificación de distorsión geométrica y TCA (si hay *Master Flat*, el viñeteo del perfil se desactiva automáticamente).
+  3. `2. Fusión de Suelo Limpio (Separación Cielo / Suelo)`: define o detecta por IA la máscara de horizonte justo tras elegir el perfil óptico, alineada automáticamente con la geometría del objetivo.
+  4. `3. Algoritmo de Trazas (Cielo)`: elige *Máximo Estándar* o *Efecto Cometa*, supresión de satélites, relleno de huecos y realce de color estelar.
+  5. `4. Vídeo Time-Lapse de la Circumpolar (Opcional)` y `5. Exportación y Acabado`.
 * **Modos de Apilado:**
   * *Máximo (Lighten):* El modo clásico que mantiene los trazos continuos sin oscurecer.
   * *Efecto Cometa:* Añade una cola decreciente a cada estrella para emular una lluvia de meteoros.

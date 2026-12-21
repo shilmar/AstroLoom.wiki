@@ -18,7 +18,7 @@ Para iniciar AstroLoom en Windows de la manera más cómoda y sin ventanas negra
 ### 🐞 Modo Diagnóstico y Depuración en Windows (`astroloom_debug.bat`, Novedad v0.18.0)
 Si experimentas problemas técnicos, deseas reportar una incidencia o necesitas inspeccionar la traza completa de consola:
 * Haz **doble clic sobre `astroloom_debug.bat`** en la carpeta principal del proyecto.
-* Activa automáticamente `ASTROLOOM_DEBUG=1` y lanza AstroLoom manteniendo una ventana de consola secundaria activa donde se muestran en tiempo real las trazas completas (*stack traces*), eventos de inicialización de GPU DirectML y registros de `LogHub` (guardados también en `%LOCALAPPDATA%\AstroLoom\logs\astroloom.log` y `crash.log`).
+* Activa automáticamente `ASTROLOOM_DEBUG=1` y lanza AstroLoom manteniendo una ventana de consola secundaria activa donde se muestran en tiempo real las trazas completas (*stack traces*), eventos de inicialización de GPU DirectML y registros de `LogHub` (guardados también en `logs\astroloom.log` y `logs\crash.log` dentro de la carpeta de la aplicación, o en `%LOCALAPPDATA%\AstroLoom\logs` como respaldo si es de solo lectura).
 * En caso de cierre o excepción inesperada, la ventana no se cerrará automáticamente, permitiéndote copiar el diagnóstico o capturar la pantalla.
 
 ---
@@ -34,7 +34,8 @@ AstroLoom opera internamente en **precisión de coma flotante de 32 bits** sin p
 | **5. Startrails** | Genera trazas circulares continuas o con efecto cometa eliminando aviones y satélites. |
 | **6. Lluvias de Meteoros** | Detecta bólidos en cientos de tomas, los reproyecta al radiante celeste compensando la rotación terrestre y los compone con flujo neto. |
 | **7. Panorámicas** | Une mosaicos multi-panel horizontal y vertical con compensación de estrellas y terreno. |
-| **8. Configuración** | Preferencias de aceleración por GPU, rutas de StarNet++ e idioma. |
+| **8. Visor** | Visor rápido multi-formato y `.devloom`, tabla filtrable de metadatos, estirado STF en GPU y comparador A/B sincronizado. |
+| **9. Configuración** | Idioma (ES/EN), rutas portables/migración, aceleración GPU, proxy de descargas, modelos IA y modo offline. |
 
 
 ---
